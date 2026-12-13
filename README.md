@@ -1,6 +1,8 @@
 # SlowFast 4x16 R50 on THETIS RGB: reproduction (A02) and Kinetics transfer learning (A03)
 
 Assignments 02 and 03 (Deep Learning), Bahria University Islamabad.
+
+Assignment 02 baseline repository: https://github.com/ZaviyarChouhdry/slowfast-thetis-repro (its code and results are included here; Assignment 03 adds the files marked [A03]).
 Muhammad Zaviyar Choudhry (01-134232-254) and Muhammad Ali (01-134232-226).
 
 This repository reproduces the best baseline of:
