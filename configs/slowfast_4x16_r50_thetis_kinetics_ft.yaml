@@ -1,0 +1,63 @@
+# Assignment 03: SlowFast 4x16 R50 initialised from Kinetics-400 and fine-tuned on THETIS RGB.
+#
+# Everything in data / model architecture / test is IDENTICAL to the Assignment 02 baseline
+# (configs/slowfast_4x16_r50_thetis.yaml) and the split is the same splits.csv.
+# Lines marked [A03] are the only changes; they all belong to one intervention:
+# "start from Kinetics weights instead of random weights, and fine-tune".
+seed: 0
+
+data:
+  root: /kaggle/input                    # searched recursively for the 12 class folders
+  cache_dir: /tmp/thetis_frames           # JPEG frame cache (kept out of Kaggle output)
+  split_csv: /kaggle/working/splits.csv
+  split_mode: stratified        # [paper] 70/20/10 random split. "player" = subject-disjoint (extra experiment)
+  split_ratios: [0.7, 0.2, 0.1] # [paper]
+  cache_short_side: 256         # [paper] frames stored with short side 256
+  clip_window: 64               # [paper] 64-frame clips
+  num_frames: 32                # [pyslowfast] fast pathway frames (64 / sampling_rate)
+  sampling_rate: 2              # [pyslowfast]
+  train_jitter_scales: [256, 320] # [pyslowfast] random short-side scale
+  train_crop_size: 224          # [paper][pyslowfast]
+  test_crop_size: 224           # [paper] (PySlowFast default is 256; paper says 224)
+  random_flip: true             # [pyslowfast] paper only says "data augmentation"
+  mean: [0.45, 0.45, 0.45]      # [pyslowfast]
+  std: [0.225, 0.225, 0.225]    # [pyslowfast]
+  num_workers: 4                # [ours] Kaggle has 4 CPU cores
+
+model:
+  arch: slowfast_r50
+  num_classes: 12               # [paper]
+  alpha: 8                      # [paper][pyslowfast] slow:fast frame ratio -> slow sees 4 frames
+  beta_inv: 8                   # [paper][pyslowfast] fast pathway has 1/8 the channels
+  fusion_conv_channel_ratio: 2  # [pyslowfast]
+  fusion_kernel_size: 5         # [paper][pyslowfast] lateral connection 5x1x1
+  dropout: 0.5                  # [pyslowfast] paper says dropout, no value
+  pretrained: true              # [A03] Kinetics-400 initialisation (was false)
+  pretrained_path: https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/SLOWFAST_4x16_R50.pyth  # [A03] PyTorchVideo zoo, 75.34% K400 top-1
+
+solver:
+  optimizer: sgd                # [pyslowfast] not reported in paper
+  base_lr: 0.02                 # [A03] fine-tuning LR: 0.005 at batch 16 (baseline 0.025)
+  reference_batch_size: 64      # [pyslowfast] lr is scaled linearly to our batch size
+  momentum: 0.9                 # [pyslowfast]
+  nesterov: true                # [pyslowfast] default SOLVER.NESTEROV
+  weight_decay: 1.0e-4          # [pyslowfast] paper says weight decay, no value
+  lr_policy: cosine             # [pyslowfast]
+  max_epoch: 15                 # [A03] fine-tuning converges fast; < baseline's 25 epochs
+  warmup_epochs: 1              # [A03] short warmup protects pretrained features
+  warmup_start_lr: 0.002        # [A03] also scaled linearly
+  head_lr_mult: 10.0            # [A03] new 12-way classifier learns 10x faster than the backbone
+
+train:
+  batch_size: 16                # [ours] largest that fits a 16 GB GPU with AMP
+  amp: true                     # [ours] mixed precision for speed/memory
+  eval_period: 1                # [ours] validate every epoch for curves + early stopping
+  early_stop_patience: 0        # 0 = run all epochs and keep the best-val checkpoint (matches paper's "min val error")
+  precise_bn: true              # [pyslowfast] BN.USE_PRECISE_STATS
+  precise_bn_batches: 200       # [pyslowfast]
+  output_dir: ./runs/slowfast_4x16_r50_kinetics_ft
+
+test:
+  num_clips: 2                  # [paper] 2 temporal clips
+  num_crops: 3                  # [paper] 3 spatial crops
+  batch_size: 8
