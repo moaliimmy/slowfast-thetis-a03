@@ -1,0 +1,13 @@
+class,baseline_acc,improved_acc,change
+backhand,5.88,94.12,88.24
+backhand2hands,5.88,88.24,82.35
+backhand_slice,0.0,87.5,87.5
+backhand_volley,64.71,88.24,23.53
+flat_service,25.0,56.25,31.25
+forehand_flat,0.0,94.12,94.12
+forehand_openstands,12.5,93.75,81.25
+forehand_slice,0.0,94.12,94.12
+forehand_volley,37.5,68.75,31.25
+kick_service,0.0,64.71,64.71
+slice_service,0.0,25.0,25.0
+smash,6.25,68.75,62.5

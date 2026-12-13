@@ -1,0 +1,13 @@
+,backhand,backhand2hands,backhand_slice,backhand_volley,flat_service,forehand_flat,forehand_openstands,forehand_slice,forehand_volley,kick_service,slice_service,smash
+backhand,16,0,0,0,0,0,1,0,0,0,0,0
+backhand2hands,1,15,0,0,0,1,0,0,0,0,0,0
+backhand_slice,0,0,14,2,0,0,0,0,0,0,0,0
+backhand_volley,0,0,2,15,0,0,0,0,0,0,0,0
+flat_service,0,0,0,0,9,0,0,0,0,5,2,0
+forehand_flat,0,0,0,0,0,16,0,1,0,0,0,0
+forehand_openstands,0,0,0,0,0,1,15,0,0,0,0,0
+forehand_slice,0,0,0,0,0,0,0,16,1,0,0,0
+forehand_volley,0,0,0,0,0,1,0,4,11,0,0,0
+kick_service,0,0,0,0,4,0,0,0,0,11,2,0
+slice_service,0,0,0,0,6,0,0,0,0,6,4,0
+smash,0,0,0,0,4,0,0,0,0,0,1,11

@@ -1,0 +1,14 @@
+{
+  "source": "https://dl.fbaipublicfiles.com/pytorchvideo/model_zoo/kinetics/SLOWFAST_4x16_R50.pyth",
+  "tensors_loaded": 660,
+  "tensors_in_model": 662,
+  "reinitialised": [
+    "blocks.6.proj.weight",
+    "blocks.6.proj.bias"
+  ],
+  "dropped_from_checkpoint": [
+    "blocks.6.proj.weight",
+    "blocks.6.proj.bias"
+  ],
+  "temporally_cropped": []
+}

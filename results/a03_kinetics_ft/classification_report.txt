@@ -1,0 +1,18 @@
+                     precision    recall  f1-score   support
+
+           backhand     0.9412    0.9412    0.9412        17
+     backhand2hands     1.0000    0.8824    0.9375        17
+     backhand_slice     0.8750    0.8750    0.8750        16
+    backhand_volley     0.8824    0.8824    0.8824        17
+       flat_service     0.3913    0.5625    0.4615        16
+      forehand_flat     0.8421    0.9412    0.8889        17
+forehand_openstands     0.9375    0.9375    0.9375        16
+     forehand_slice     0.7619    0.9412    0.8421        17
+    forehand_volley     0.9167    0.6875    0.7857        16
+       kick_service     0.5000    0.6471    0.5641        17
+      slice_service     0.4444    0.2500    0.3200        16
+              smash     1.0000    0.6875    0.8148        16
+
+           accuracy                         0.7727       198
+          macro avg     0.7910    0.7696    0.7709       198
+       weighted avg     0.7920    0.7727    0.7731       198

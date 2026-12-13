@@ -1,0 +1,35 @@
+{
+  "checkpoint_epoch": 15,
+  "test_acc_multiview": 77.27272727272727,
+  "test_acc_single_view": 72.22222222222221,
+  "test_macro_precision": 79.103790798038,
+  "test_macro_recall": 76.96078431372548,
+  "test_macro_f1": 77.08911408318015,
+  "test_per_class_acc": {
+    "backhand": 94.12,
+    "backhand2hands": 88.24,
+    "backhand_slice": 87.5,
+    "backhand_volley": 88.24,
+    "flat_service": 56.25,
+    "forehand_flat": 94.12,
+    "forehand_openstands": 93.75,
+    "forehand_slice": 94.12,
+    "forehand_volley": 68.75,
+    "kick_service": 64.71,
+    "slice_service": 25.0,
+    "smash": 68.75
+  },
+  "test_per_class_acc_range": [
+    25.0,
+    94.1
+  ],
+  "n_errors": 45,
+  "err_serve_confusion": 55.55555555555556,
+  "err_slice_volley": 20.0,
+  "err_smash_serve": 11.11111111111111,
+  "err_other": 13.333333333333334,
+  "val_acc_multiview": 76.01010101010101,
+  "val_acc_single_view": 72.22222222222221,
+  "train_acc_at_best_epoch": 90.4796511627907,
+  "val_acc_at_best_epoch": 74.4949494949495
+}

@@ -138,7 +138,16 @@ python src/compare.py --baseline results/a02_baseline --improved runs/a03 --out 
 
 Optional ablation (notebook, last section): the same fine-tune with the three serve classes weighted x2 in the loss (`train.class_weight`).
 
-**Results:** see `results/a03_kinetics_ft/a03_comparison/comparison_table.md`.
+**Results (same 198 test videos, 2 clips x 3 crops):**
+
+| Metric | Baseline (A02) | Improved (A03) |
+|---|---|---|
+| Test accuracy (%) | 13.13 | 77.27 |
+| Macro F1 (%) | 8.54 | 77.09 |
+| Validation accuracy, best epoch (%) | 17.93 | 74.49 |
+| Training GPU-hours | 2.85 | 1.89 |
+
+Paired bootstrap 95% CI of the difference: [56.57, 71.21] points; exact McNemar p = 6.26e-34. Full tables, figures and logs: `results/a03_kinetics_ft/`.
 
 ## Citation
 

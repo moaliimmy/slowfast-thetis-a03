@@ -1,0 +1,8 @@
+{
+  "best_val_acc": 0.7449494949494949,
+  "best_epoch": 15,
+  "epochs_run": 15,
+  "train_hours": 1.89,
+  "batch_size": 16,
+  "scaled_base_lr": 0.005
+}
