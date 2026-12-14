@@ -1,4 +1,4 @@
-# SlowFast 4x16 R50 on THETIS RGB: reproduction (A02) and Kinetics transfer learning (A03)
+# SlowFast 4x16 R50 on THETIS RGB: reproduction (A02), Kinetics transfer learning (A03) and final paper (A04)
 
 Assignments 02 and 03 (Deep Learning), Bahria University Islamabad.
 
@@ -148,6 +148,20 @@ Optional ablation (notebook, last section): the same fine-tune with the three se
 | Training GPU-hours | 2.85 | 1.89 |
 
 Paired bootstrap 95% CI of the difference: [56.57, 71.21] points; exact McNemar p = 6.26e-34. Full tables, figures and logs: `results/a03_kinetics_ft/`.
+
+
+## Assignment 04: final paper and presentation
+
+| Deliverable | File |
+|---|---|
+| Research paper (PDF) | `paper/A04_Research_Paper_Muhammad_Ali_Zaviyar.pdf` |
+| Research paper (Word, editable) | `paper/A04_Research_Paper_Muhammad_Ali_Zaviyar.docx` |
+| Presentation (PowerPoint / PDF) | `presentation/A04_Presentation_Muhammad_Ali_Zaviyar.pptx`, `.pdf` |
+| Paper figures | `paper/figures/` (regenerate with `python paper/scripts/make_figs.py`) |
+
+All figures are generated from the run outputs in `results/` (and, for the dataset figures, from THETIS sample clips of player p10).
+
+**Headline result (same 198 test videos):** baseline from scratch 13.13% test accuracy / 8.54% macro F1 (25 epochs) vs Kinetics-400 fine-tune 77.27% / 77.09% (15 epochs); exact McNemar p = 6.26e-34. Published result of Hovad et al. (different split): 73.96%.
 
 ## Citation
 
